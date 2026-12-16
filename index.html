@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Muscovado Bakery</title>
+<style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Verdana, Arial, sans-serif; line-height: 1.6; background: #fdf8f1; color: #3b2314; }
+header { background: #3b2314; color: #fff; padding: 16px; text-align: center; }
+.brand { font-family: Georgia, serif; font-size: 1.8rem; margin: 0; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+nav a { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+nav a:hover, nav a:focus { background: #c98a3d; color: #24140a; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+img { max-width: 100%; height: auto; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: #fff; border: 1px solid #e2cbb0; border-radius: 12px; padding: 16px; margin: 0; }
+.card img { width: 100%; }
+a { color: #8a3f12; }
+footer { text-align: center; padding: 12px; }
+body > footer { background: #3b2314; color: #fff; }
+body > footer a, .down { color: #ffd9a0; }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  nav { flex-direction: column; }
+}
+
+
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+.button { display: inline-block; background: #7a3e1d; color: #fff; padding: 12px 24px; border-radius: 30px; text-decoration: none; }
+@media (max-width: 700px) { .hero { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header id="top">
+  <p class="brand">Muscovado Bakery</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="profile.html">Company Profile</a>
+    <a href="products.html">Products</a>
+    <a href="order.html">Order Now</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="promotions.html">Promotions</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="developers.html">Developers' Profile</a>
+  </nav>
+  <p><a href="#bottom" class="down">Go to bottom</a></p>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <h1>Baked sweet, the Bacolod way</h1>
+    <p>Muscovado Bakery bakes bread, cakes and pastries every morning using local muscovado sugar.</p>
+    <a class="button" href="products.html">See our products</a>
+  </div>
+  <img src="images/bread.jpg" alt="Freshly baked loaf of bread">
+</section>
+<h2>Why choose us</h2>
+<div class="grid">
+  <article class="card"><h3>Fresh daily</h3><p>Small batches are baked each morning.</p></article>
+  <article class="card"><h3>Local ingredients</h3><p>We use muscovado sugar from Negros.</p></article>
+  <article class="card"><h3>Friendly prices</h3><p>Good food for students and families.</p></article>
+</div>
+</main>
+
+<footer id="bottom">
+  <p><a href="#top">Back to top</a></p>
+  <p>2026 Muscovado Bakery</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Muscovado Bakery</title>
+<style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Verdana, Arial, sans-serif; line-height: 1.6; background: #fdf8f1; color: #3b2314; }
+header { background: #3b2314; color: #fff; padding: 16px; text-align: center; }
+.brand { font-family: Georgia, serif; font-size: 1.8rem; margin: 0; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+nav a { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+nav a:hover, nav a:focus { background: #c98a3d; color: #24140a; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+img { max-width: 100%; height: auto; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: #fff; border: 1px solid #e2cbb0; border-radius: 12px; padding: 16px; margin: 0; }
+.card img { width: 100%; }
+a { color: #8a3f12; }
+footer { text-align: center; padding: 12px; }
+body > footer { background: #3b2314; color: #fff; }
+body > footer a, .down { color: #ffd9a0; }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  nav { flex-direction: column; }
+}
+
+
+.price { font-weight: bold; color: #a23b1e; font-size: 1.2rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 24px; }
+th, td { border: 1px solid #c9a98a; padding: 10px; text-align: left; }
+th { background: #7a3e1d; color: #fff; }
+</style>
+</head>
+<body>
+<header id="top">
+  <p class="brand">Muscovado Bakery</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="profile.html">Company Profile</a>
+    <a href="products.html">Products</a>
+    <a href="order.html">Order Now</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="promotions.html">Promotions</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="developers.html">Developers' Profile</a>
+  </nav>
+  <p><a href="#bottom" class="down">Go to bottom</a></p>
+</header>
+
+<main>
+<h1>Our Products</h1>
+<div class="grid">
+  <article class="card"><img src="images/bread.jpg" alt="Muscovado bread"><h2>Muscovado Bread</h2><p class="price">PHP 65</p></article>
+  <article class="card"><img src="images/cake.jpg" alt="Chocolate cake"><h2>Chocolate Cake</h2><p class="price">PHP 450</p></article>
+  <article class="card"><img src="images/cookie.jpg" alt="Butter cookie"><h2>Butter Cookies</h2><p class="price">PHP 120</p></article>
+</div>
+<table>
+  <tr><th>Item</th><th>Serving</th><th>Price</th></tr>
+  <tr><td>Muscovado Bread</td><td>1 loaf</td><td>PHP 65</td></tr>
+  <tr><td>Chocolate Cake</td><td>6-inch</td><td>PHP 450</td></tr>
+  <tr><td>Butter Cookies</td><td>Box of 10</td><td>PHP 120</td></tr>
+</table>
+<p><a href="order.html">Order these products online</a></p>
+</main>
+
+<footer id="bottom">
+  <p><a href="#top">Back to top</a></p>
+  <p>2026 Muscovado Bakery</p>
+</footer>
+</body>
+</html>

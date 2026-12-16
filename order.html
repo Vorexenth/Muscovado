@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Now | Muscovado Bakery</title>
+<style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Verdana, Arial, sans-serif; line-height: 1.6; background: #fdf8f1; color: #3b2314; }
+header { background: #3b2314; color: #fff; padding: 16px; text-align: center; }
+.brand { font-family: Georgia, serif; font-size: 1.8rem; margin: 0; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+nav a { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+nav a:hover, nav a:focus { background: #c98a3d; color: #24140a; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+img { max-width: 100%; height: auto; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: #fff; border: 1px solid #e2cbb0; border-radius: 12px; padding: 16px; margin: 0; }
+.card img { width: 100%; }
+a { color: #8a3f12; }
+footer { text-align: center; padding: 12px; }
+body > footer { background: #3b2314; color: #fff; }
+body > footer a, .down { color: #ffd9a0; }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  nav { flex-direction: column; }
+}
+
+
+.card img { height: 180px; object-fit: contain; }
+.price { font-weight: bold; color: #a23b1e; }
+label { display: block; margin: 8px 0 4px; }
+input, select { padding: 10px; border: 2px solid #c9a98a; border-radius: 6px; font: inherit; max-width: 100%; }
+.qty { width: 90px; }
+input[type=text], input[type=time], select { width: 100%; max-width: 360px; }
+button { padding: 12px 24px; background: #7a3e1d; color: #fff; border: 0; border-radius: 30px; font: inherit; cursor: pointer; }
+#total { font-size: 1.2rem; font-weight: bold; }
+#error { color: #a11; font-weight: bold; }
+#receipt { max-width: 480px; margin: 24px auto; background: #fff; border: 2px dashed #7a3e1d; padding: 20px; }
+#receipt h2, .center { text-align: center; }
+#receipt table { width: 100%; border-collapse: collapse; }
+#receipt td { padding: 4px 0; border-bottom: 1px solid #eee; vertical-align: top; }
+#receipt td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; }
+[hidden] { display: none !important; }
+@media print { header, body > footer, #shop, .actions, main > h1 { display: none !important; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header id="top">
+  <p class="brand">Muscovado Bakery</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="profile.html">Company Profile</a>
+    <a href="products.html">Products</a>
+    <a href="order.html">Order Now</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="promotions.html">Promotions</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="developers.html">Developers' Profile</a>
+  </nav>
+  <p><a href="#bottom" class="down">Go to bottom</a></p>
+</header>
+
+<main>
+<h1>Order Now</h1>
+<div id="shop">
+<p><em>Class project demo: no order is sent and no payment is taken.</em></p>
+<form id="form">
+  <div class="grid">
+    <article class="card"><img src="images/bread.jpg" alt="Muscovado bread"><h2>Muscovado Bread</h2><p class="price">PHP 65 / loaf</p><label for="q0">Quantity</label><input class="qty" id="q0" type="number" min="0" max="50" step="1" value="0"></article>
+    <article class="card"><img src="images/cake.jpg" alt="Chocolate cake"><h2>Chocolate Cake</h2><p class="price">PHP 450 / 6-inch</p><label for="q1">Quantity</label><input class="qty" id="q1" type="number" min="0" max="50" step="1" value="0"></article>
+    <article class="card"><img src="images/cookie.jpg" alt="Chocolate chip cookies"><h2>Butter Cookies</h2><p class="price">PHP 120 / box of 10</p><label for="q2">Quantity</label><input class="qty" id="q2" type="number" min="0" max="50" step="1" value="0"></article>
+  </div>
+  <h2>Your details</h2>
+  <label for="name">Name</label><input id="name" type="text" required maxlength="60">
+  <label for="time">Pickup time today</label><input id="time" type="time" required>
+  <label for="pay">Payment</label><select id="pay"><option>Cash on pickup</option><option>GCash on pickup</option></select>
+  <label><input id="student" type="checkbox"> I am a student with a school ID (10% off on Fridays)</label>
+  <p id="total" aria-live="polite"></p>
+  <p id="error" role="alert"></p>
+  <button type="submit">Place order</button>
+</form>
+</div>
+
+<section id="receipt" hidden tabindex="-1">
+  <h2>Muscovado Bakery</h2>
+  <p class="center">Bacolod City, Negros Occidental<br><strong>RECEIPT</strong></p>
+  <p id="info"></p>
+  <table><tbody id="lines"></tbody></table>
+  <p class="center">Thank you for your order!</p>
+  <p class="center actions"><button type="button" id="print">Print / Save as PDF</button> <button type="button" id="again">New order</button></p>
+</section>
+</main>
+
+<script>
+const items = [["Muscovado Bread", 65], ["Chocolate Cake", 450], ["Butter Cookies", 120]];
+const $ = id => document.getElementById(id);
+const peso = n => "PHP " + n.toFixed(2);
+
+function compute() {
+  const qty = items.map((_, i) => Math.min(50, Math.max(0, Math.floor(Number($("q" + i).value) || 0))));
+  const subtotal = qty.reduce((sum, q, i) => sum + q * items[i][1], 0);
+  const discounts = [];
+
+  const bundles = Math.floor(qty[0] / 3);
+  if (bundles) discounts.push(["Bread Bundle x" + bundles, bundles * 15]);
+
+  if ($("time").value >= "18:00" && qty[0]) {
+    discounts.push(["Closing Saver (20% off bread)", (qty[0] * 65 - bundles * 15) * 0.2]);
+  }
+  let total = subtotal - discounts.reduce((sum, d) => sum + d[1], 0);
+  
+  if ($("student").checked && new Date().getDay() === 5 && total) {
+    discounts.push(["Student Day (10% off)", total * 0.1]);
+    total *= 0.9;
+  }
+  return { qty, subtotal, discounts, total };
+}
+
+function row(label, amount, bold) {
+  const tr = $("lines").insertRow();
+  tr.insertCell().textContent = label;
+  tr.insertCell().textContent = amount;
+  if (bold) tr.style.fontWeight = "bold";
+}
+
+function update() {
+  $("total").textContent = "Total: " + peso(compute().total);
+  $("error").textContent = "";
+}
+$("form").addEventListener("input", update);
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const order = compute();
+  const name = $("name").value.trim();
+  if (!order.subtotal) { $("error").textContent = "Please add at least one item."; return; }
+  if (!name) { $("error").textContent = "Please enter your name."; return; }
+  const now = new Date();
+  $("info").style.whiteSpace = "pre-line";
+  $("info").textContent = "Order no: MB-" + String(now.getTime()).slice(-6) +
+    "\nDate: " + now.toLocaleString("en-PH") +
+    "\nCustomer: " + name +
+    "\nPickup time: " + $("time").value +
+    "\nPayment: " + $("pay").value;
+  $("lines").textContent = "";
+  order.qty.forEach((q, i) => { if (q) row(q + " x " + items[i][0] + " @ " + items[i][1], peso(q * items[i][1])); });
+  row("Subtotal", peso(order.subtotal));
+  order.discounts.forEach(d => row(d[0], "- " + peso(d[1])));
+  row("TOTAL", peso(order.total), true);
+  $("shop").hidden = true;
+  $("receipt").hidden = false;
+  $("receipt").focus();
+});
+
+$("print").addEventListener("click", () => window.print());
+$("again").addEventListener("click", () => {
+  $("form").reset();
+  update();
+  $("receipt").hidden = true;
+  $("shop").hidden = false;
+});
+update();
+</script>
+
+<footer id="bottom">
+  <p><a href="#top">Back to top</a></p>
+  <p>2026 Muscovado Bakery</p>
+</footer>
+</body>
+</html>
